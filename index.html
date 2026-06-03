@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SARATHI B // CHARACTER STATUS</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cyan: #00f5ff;
+    --purple: #bf5fff;
+    --green: #39ff14;
+    --amber: #ffb700;
+    --red: #ff3355;
+    --bg: #0d0e12;
+    --bg2: #111318;
+    --bg3: #161a22;
+    --border: rgba(0,245,255,0.25);
+    --border-strong: rgba(0,245,255,0.6);
+    --glow-cyan: 0 0 8px #00f5ff, 0 0 20px rgba(0,245,255,0.4);
+    --glow-purple: 0 0 8px #bf5fff, 0 0 20px rgba(191,95,255,0.4);
+    --glow-green: 0 0 8px #39ff14, 0 0 20px rgba(57,255,20,0.3);
+    --glow-amber: 0 0 8px #ffb700, 0 0 20px rgba(255,183,0,0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    color: #c8d6e5;
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── SCANLINES OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.07) 2px,
+      rgba(0,0,0,0.07) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── GRID BACKGROUND ── */
+  .grid-bg {
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── AMBIENT PARTICLES ── */
+  .particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    border-radius: 50%;
+    animation: floatParticle linear infinite;
+  }
+  @keyframes floatParticle {
+    0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-10vh) translateX(var(--drift)); opacity: 0; }
+  }
+
+  /* ── CORNER BRACKETS ── */
+  .bracket-box {
+    position: relative;
+    padding: 1.5rem;
+  }
+  .bracket-box::before, .bracket-box::after,
+  .bracket-box > .inner::before, .bracket-box > .inner::after {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    border-color: var(--cyan);
+    border-style: solid;
+  }
+  .bracket-box::before  { top:0; left:0; border-width: 2px 0 0 2px; }
+  .bracket-box::after   { top:0; right:0; border-width: 2px 2px 0 0; }
+  .bracket-box > .inner::before { bottom:0; left:0; border-width: 0 0 2px 2px; }
+  .bracket-box > .inner::after  { bottom:0; right:0; border-width: 0 2px 2px 0; }
+
+  /* ── MAIN WRAPPER ── */
+  .wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+
+  /* ── HUD TOP NAV ── */
+  .hud-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+    background: rgba(13,14,18,0.85);
+    backdrop-filter: blur(10px);
+    padding: 0.6rem 1.2rem;
+    margin-bottom: 1.5rem;
+    position: sticky;
+    top: 0.5rem;
+    z-index: 100;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    box-shadow: var(--glow-cyan), inset 0 0 30px rgba(0,245,255,0.03);
+  }
+  .hud-nav .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.25em;
+    text-shadow: var(--glow-cyan);
+  }
+  .hud-nav .nav-links {
+    display: flex; gap: 0.3rem; list-style: none;
+  }
+  .hud-nav .nav-links a {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: #7a9bb0;
+    text-decoration: none;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .hud-nav .nav-links a:hover {
+    color: var(--cyan);
+    border-color: var(--border);
+    text-shadow: var(--glow-cyan);
+    background: rgba(0,245,255,0.05);
+  }
+  .hud-status {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.55rem; color: var(--green);
+    text-shadow: var(--glow-green);
+  }
+  .status-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: var(--glow-green);
+    animation: blink 1.4s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    text-shadow: var(--glow-cyan);
+    margin-bottom: 0.4rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-strong), transparent);
+  }
+
+  /* ── HERO SECTION ── */
+  #hero {
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(0,245,255,0.03) 0%, rgba(191,95,255,0.03) 100%);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+    box-shadow: var(--glow-cyan);
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -1px; right: 23px;
+    width: 40px; height: 2px;
+    background: var(--cyan);
+    box-shadow: var(--glow-cyan);
+  }
+  .hero-inner { padding: 2.5rem 2rem 2rem; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* Avatar Column */
+  .avatar-col { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+  .avatar-frame {
+    width: 120px; height: 120px;
+    border: 2px solid var(--cyan);
+    box-shadow: var(--glow-cyan), inset 0 0 20px rgba(0,245,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 30%, rgba(0,245,255,0.12) 0%, transparent 70%);
+    position: relative;
+    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+  }
+  .avatar-frame .avatar-initials {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--cyan);
+    text-shadow: var(--glow-cyan);
+    letter-spacing: -0.02em;
+  }
+  .avatar-frame::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(0,245,255,0.2);
+    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+  }
+
+  .avatar-level {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-shadow: var(--glow-amber);
+    text-align: center;
+  }
+  .xp-bar-wrap {
+    width: 100%;
+  }
+  .xp-label {
+    font-size: 0.5rem; color: #6a7a8a; letter-spacing: 0.1em; margin-bottom: 3px;
+    display: flex; justify-content: space-between;
+  }
+  .xp-bar {
+    height: 4px;
+    background: rgba(255,183,0,0.15);
+    border: 1px solid rgba(255,183,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .xp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--amber), #ffdd00);
+    box-shadow: 0 0 6px var(--amber);
+    width: 72%;
+    animation: fillBar 1.5s ease-out;
+  }
+  @keyframes fillBar { from { width: 0; } }
+
+  /* Info Column */
+  .info-col {}
+  .char-tag {
+    font-size: 0.55rem; color: var(--purple); letter-spacing: 0.25em;
+    text-shadow: var(--glow-purple); margin-bottom: 0.4rem;
+  }
+  .char-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.06em;
+    text-shadow: 0 0 30px rgba(0,245,255,0.3), var(--glow-cyan);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .char-name span { color: var(--cyan); }
+
+  .char-role {
+    font-size: 0.75rem;
+    color: #8ab0c8;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.2rem;
+  }
+
+  .stat-row {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;
+  }
+  .stat-badge {
+    font-size: 0.55rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .stat-badge::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: currentColor;
+    opacity: 0.06;
+  }
+  .stat-badge:hover { transform: translateY(-1px); }
+  .stat-badge.cyan { color: var(--cyan); border-color: rgba(0,245,255,0.4); }
+  .stat-badge.purple { color: var(--purple); border-color: rgba(191,95,255,0.4); }
+  .stat-badge.green { color: var(--green); border-color: rgba(57,255,20,0.4); }
+  .stat-badge.amber { color: var(--amber); border-color: rgba(255,183,0,0.4); }
+
+  /* Active Quest panel */
+  .quest-panel {
+    border: 1px solid rgba(57,255,20,0.35);
+    background: rgba(57,255,20,0.04);
+    padding: 1rem 1.2rem;
+    position: relative;
+    clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
+    box-shadow: 0 0 12px rgba(57,255,20,0.12);
+  }
+  .quest-panel-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.5rem;
+    letter-spacing: 0.3em;
+    color: var(--green);
+    text-shadow: var(--glow-green);
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .quest-panel-label::before {
+    content: '▶';
+    animation: blink 0.8s infinite;
+  }
+  .quest-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .quest-meta { font-size: 0.6rem; color: #7a9bb0; }
+  .quest-meta span { color: var(--amber); }
+
+  /* Comms Links */
+  .comms-col { display: flex; flex-direction: column; gap: 0.6rem; min-width: 140px; }
+  .comms-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.48rem; letter-spacing: 0.3em; color: var(--purple);
+    text-shadow: var(--glow-purple); margin-bottom: 0.3rem;
+  }
+  .comms-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid rgba(191,95,255,0.3);
+    background: rgba(191,95,255,0.04);
+    text-decoration: none;
+    color: #c8d6e5;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .comms-link:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+    text-shadow: var(--glow-purple);
+    background: rgba(191,95,255,0.1);
+    box-shadow: var(--glow-purple);
+    transform: translateX(3px);
+  }
+  .comms-icon { font-size: 0.85rem; }
+
+  /* ── SKILLS SECTION ── */
+  #skills { margin-bottom: 1.5rem; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .skill-cat {
+    border: 1px solid var(--border);
+    background: rgba(17,19,24,0.8);
+    padding: 1.2rem;
+    position: relative;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+  .skill-cat:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--glow-cyan);
+  }
+  .skill-cat-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    margin-bottom: 0.9rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-cat-title .icon { font-size: 0.85rem; }
+  .skill-item { margin-bottom: 0.7rem; }
+  .skill-header {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.6rem; color: #9ab0c5; letter-spacing: 0.08em; margin-bottom: 4px;
+  }
+  .skill-pct { color: var(--cyan); text-shadow: var(--glow-cyan); font-size: 0.55rem; }
+  .skill-bar {
+    height: 5px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    overflow: hidden;
+    position: relative;
+  }
+  .skill-fill {
+    height: 100%;
+    transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+  }
+  .skill-fill::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0;
+    width: 4px; height: 100%;
+    background: #fff;
+    opacity: 0.7;
+    filter: blur(1px);
+  }
+  .fill-cyan { background: linear-gradient(90deg, rgba(0,245,255,0.3), var(--cyan)); box-shadow: 0 0 6px var(--cyan); }
+  .fill-purple { background: linear-gradient(90deg, rgba(191,95,255,0.3), var(--purple)); box-shadow: 0 0 6px var(--purple); }
+  .fill-green { background: linear-gradient(90deg, rgba(57,255,20,0.3), var(--green)); box-shadow: 0 0 6px var(--green); }
+  .fill-amber { background: linear-gradient(90deg, rgba(255,183,0,0.3), var(--amber)); box-shadow: 0 0 6px var(--amber); }
+  .fill-red { background: linear-gradient(90deg, rgba(255,51,85,0.3), var(--red)); box-shadow: 0 0 6px var(--red); }
+
+  /* ── QUEST LOG ── */
+  #quests { margin-bottom: 1.5rem; }
+  .quests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .quest-card {
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    padding: 1.2rem;
+    position: relative;
+    transition: all 0.3s;
+    overflow: hidden;
+  }
+  .quest-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .quest-card.major::before { background: linear-gradient(90deg, var(--cyan), transparent); }
+  .quest-card.ai::before    { background: linear-gradient(90deg, var(--purple), transparent); }
+  .quest-card.web::before   { background: linear-gradient(90deg, var(--green), transparent); }
+  .quest-card.arcade::before{ background: linear-gradient(90deg, var(--amber), transparent); }
+  .quest-card.hw::before    { background: linear-gradient(90deg, var(--red), transparent); }
+
+  .quest-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: var(--glow-cyan);
+  }
+  .quest-type-badge {
+    display: inline-block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.45rem;
+    letter-spacing: 0.2em;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid;
+    margin-bottom: 0.6rem;
+  }
+  .quest-card.major .quest-type-badge { color: var(--cyan); border-color: rgba(0,245,255,0.4); }
+  .quest-card.ai    .quest-type-badge { color: var(--purple); border-color: rgba(191,95,255,0.4); }
+  .quest-card.web   .quest-type-badge { color: var(--green); border-color: rgba(57,255,20,0.4); }
+  .quest-card.arcade .quest-type-badge { color: var(--amber); border-color: rgba(255,183,0,0.4); }
+  .quest-card.hw    .quest-type-badge { color: var(--red); border-color: rgba(255,51,85,0.4); }
+
+  .quest-card-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .quest-card-desc {
+    font-size: 0.6rem;
+    color: #7a9bb0;
+    line-height: 1.6;
+    margin-bottom: 0.9rem;
+  }
+  .loot-label {
+    font-size: 0.48rem;
+    letter-spacing: 0.25em;
+    color: var(--amber);
+    text-shadow: var(--glow-amber);
+    margin-bottom: 0.4rem;
+    font-family: 'Orbitron', sans-serif;
+  }
+  .loot-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .loot-tag {
+    font-size: 0.5rem;
+    padding: 0.15rem 0.45rem;
+    background: rgba(255,183,0,0.08);
+    border: 1px solid rgba(255,183,0,0.25);
+    color: #c8a840;
+    letter-spacing: 0.06em;
+  }
+  .quest-status {
+    position: absolute;
+    top: 0.8rem; right: 0.8rem;
+    font-size: 0.45rem;
+    letter-spacing: 0.15em;
+    padding: 0.15rem 0.4rem;
+    border: 1px solid rgba(57,255,20,0.4);
+    color: var(--green);
+    text-shadow: var(--glow-green);
+    background: rgba(57,255,20,0.05);
+  }
+
+  /* ── ACHIEVEMENTS / INVENTORY ── */
+  #achievements { margin-bottom: 1.5rem; }
+  .ach-header-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    margin-top: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  /* Coding Scores */
+  .score-panel {
+    border: 1px solid rgba(191,95,255,0.3);
+    background: rgba(191,95,255,0.04);
+    padding: 1rem 1.2rem;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    box-shadow: 0 0 12px rgba(191,95,255,0.12);
+    min-width: 200px;
+  }
+  .score-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.5rem;
+    letter-spacing: 0.25em;
+    color: var(--purple);
+    text-shadow: var(--glow-purple);
+    margin-bottom: 0.7rem;
+  }
+  .score-item {
+    margin-bottom: 0.5rem;
+    font-size: 0.62rem;
+  }
+  .score-item .platform { color: #7a9bb0; margin-bottom: 2px; font-size: 0.52rem; }
+  .score-item .value { color: var(--amber); text-shadow: var(--glow-amber); font-family: 'Orbitron', sans-serif; font-size: 0.72rem; }
+  .score-item .desc { color: #5a6a7a; font-size: 0.5rem; }
+
+  /* Achievement cards */
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .ach-card {
+    border: 1px solid rgba(255,183,0,0.25);
+    background: linear-gradient(135deg, rgba(255,183,0,0.04) 0%, rgba(17,19,24,0.9) 100%);
+    padding: 1rem;
+    position: relative;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+  .ach-card:hover {
+    border-color: var(--amber);
+    box-shadow: var(--glow-amber);
+    transform: translateY(-2px) scale(1.01);
+  }
+  .ach-icon {
+    font-size: 1.4rem; margin-bottom: 0.5rem;
+    filter: drop-shadow(0 0 6px var(--amber));
+  }
+  .ach-rarity {
+    font-size: 0.42rem;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-shadow: var(--glow-amber);
+    margin-bottom: 0.3rem;
+    font-family: 'Orbitron', sans-serif;
+  }
+  .ach-name {
+    font-size: 0.65rem;
+    color: #ddeeff;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    line-height: 1.3;
+  }
+  .ach-org { font-size: 0.52rem; color: #5a7a8a; }
+  .ach-year { font-size: 0.5rem; color: var(--cyan); position: absolute; top: 0.6rem; right: 0.7rem; }
+  .ach-card .unlock-stamp {
+    position: absolute;
+    bottom: 0.5rem; right: 0.7rem;
+    font-size: 0.4rem;
+    letter-spacing: 0.15em;
+    color: rgba(57,255,20,0.5);
+  }
+
+  /* ── FORGE FORM ── */
+  .forge-section {
+    border: 1px solid rgba(0,245,255,0.2);
+    background: rgba(13,14,18,0.9);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+    box-shadow: inset 0 0 40px rgba(0,245,255,0.03);
+  }
+  .forge-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    box-shadow: var(--glow-cyan);
+    animation: scanLine 3s linear infinite;
+  }
+  @keyframes scanLine {
+    0%   { transform: scaleX(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: scaleX(1); opacity: 0; transform-origin: left; }
+  }
+  .forge-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--cyan);
+    text-shadow: var(--glow-cyan);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.3rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .forge-subtitle { font-size: 0.55rem; color: #5a7a8a; letter-spacing: 0.1em; margin-bottom: 1.2rem; }
+
+  .forge-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 0.8rem;
+    align-items: end;
+  }
+  .forge-field { display: flex; flex-direction: column; gap: 0.3rem; }
+  .forge-field label {
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    text-shadow: var(--glow-cyan);
+    text-transform: uppercase;
+  }
+  .forge-field input, .forge-field select {
+    background: rgba(0,245,255,0.04);
+    border: 1px solid rgba(0,245,255,0.2);
+    color: #c8d6e5;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.5rem 0.7rem;
+    outline: none;
+    transition: all 0.25s;
+    letter-spacing: 0.05em;
+  }
+  .forge-field input:focus, .forge-field select:focus {
+    border-color: var(--cyan);
+    box-shadow: var(--glow-cyan), inset 0 0 12px rgba(0,245,255,0.05);
+    background: rgba(0,245,255,0.07);
+  }
+  .forge-field input::placeholder { color: #3a5a6a; }
+  .forge-field select option { background: #111318; }
+
+  .forge-btn {
+    padding: 0.6rem 1.2rem;
+    background: transparent;
+    border: 2px solid var(--cyan);
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    text-shadow: var(--glow-cyan);
+    box-shadow: var(--glow-cyan), inset 0 0 20px rgba(0,245,255,0.05);
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    white-space: nowrap;
+  }
+  .forge-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(0,245,255,0.15), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+  .forge-btn:hover::before { transform: translateX(100%); }
+  .forge-btn:hover {
+    background: rgba(0,245,255,0.12);
+    box-shadow: var(--glow-cyan), 0 0 30px rgba(0,245,255,0.3);
+  }
+  .forge-btn:active { transform: scale(0.97); }
+
+  /* ── GLITCH ANIMATION ── */
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+  .glitch-text::before, .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0;
+  }
+  .glitch-text::before {
+    color: var(--cyan);
+    animation: glitch1 4s infinite;
+  }
+  .glitch-text::after {
+    color: var(--purple);
+    animation: glitch2 4s infinite;
+  }
+  @keyframes glitch1 {
+    0%,90%,100% { opacity:0; transform:none; }
+    91% { opacity:0.8; transform:translate(-2px, 1px) skewX(-2deg); clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); }
+    93% { opacity:0.8; transform:translate(2px, -1px); clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); }
+    95% { opacity:0; }
+  }
+  @keyframes glitch2 {
+    0%,91%,100% { opacity:0; transform:none; }
+    92% { opacity:0.7; transform:translate(2px, -1px) skewX(1deg); clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%); }
+    94% { opacity:0.7; transform:translate(-1px, 1px); clip-path: polygon(0 0%, 100% 0%, 100% 20%, 0 20%); }
+    96% { opacity:0; }
+  }
+
+  /* ── NOTIFICATION TOAST ── */
+  .toast {
+    position: fixed;
+    top: 5rem; right: 1rem;
+    border: 1px solid var(--green);
+    background: rgba(13,18,13,0.95);
+    color: var(--green);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    padding: 0.7rem 1.1rem;
+    box-shadow: var(--glow-green);
+    z-index: 9998;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-family: 'Orbitron', sans-serif;
+  }
+  .toast.show { transform: translateX(0); }
+
+  /* ── FOOTER HUD ── */
+  .footer-hud {
+    border-top: 1px solid var(--border);
+    padding: 1rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.5rem;
+    color: #3a5a6a;
+    letter-spacing: 0.15em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .comms-col { flex-direction: row; flex-wrap: wrap; }
+    .comms-link { flex: 1; }
+    .hud-nav .nav-links { display: none; }
+    .forge-form-grid { grid-template-columns: 1fr; }
+    .ach-header-row { grid-template-columns: 1fr; }
+    .forge-btn { width: 100%; justify-content: center; text-align: center; }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.3); border-radius: 2px; }
+
+  /* ── SELECTION ── */
+  ::selection { background: rgba(0,245,255,0.2); color: var(--cyan); }
+
+  /* ── HOVER ELEMENT GLOW ── */
+  .hover-glow { transition: all 0.25s; }
+  .hover-glow:hover { box-shadow: var(--glow-cyan); }
+
+  /* NEW ACH CARD ANIMATION */
+  .ach-card.new-card {
+    animation: cardSpawn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes cardSpawn {
+    0% { transform: scale(0.5) rotateY(-20deg); opacity: 0; filter: brightness(3); }
+    60% { transform: scale(1.05) rotateY(3deg); }
+    100% { transform: scale(1) rotateY(0deg); opacity: 1; filter: brightness(1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Grid Background -->
+<div class="grid-bg"></div>
+
+<!-- Ambient Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">⚡ ACHIEVEMENT FORGED</div>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║        HUD NAV              ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<div style="position:relative;z-index:102;">
+  <nav class="hud-nav wrapper" style="max-width:1200px;margin:0.5rem auto 0;position:sticky;top:0.5rem;">
+    <div class="logo">SYS:SARATHI_B // v2026.06</div>
+    <ul class="nav-links">
+      <li><a href="#hero">STATUS</a></li>
+      <li><a href="#skills">SKILLS</a></li>
+      <li><a href="#quests">QUESTS</a></li>
+      <li><a href="#achievements">INVENTORY</a></li>
+    </ul>
+    <div class="hud-status">
+      <div class="status-dot"></div>
+      ONLINE // ACTIVE
+    </div>
+  </nav>
+</div>
+
+<div class="wrapper" style="padding-top:0.5rem;">
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║      HERO / CHARACTER       ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="section-label" style="margin-bottom:1.2rem;">
+        <span>◈</span> CHARACTER STATUS
+      </div>
+
+      <div class="hero-grid">
+
+        <!-- Avatar Column -->
+        <div class="avatar-col">
+          <div class="avatar-frame">
+            <span class="avatar-initials">SB</span>
+          </div>
+          <div class="avatar-level">◈ LVL 2026 ◈</div>
+          <div class="xp-bar-wrap">
+            <div class="xp-label">
+              <span>XP PROGRESS</span>
+              <span style="color:var(--amber);">72%</span>
+            </div>
+            <div class="xp-bar"><div class="xp-bar-fill"></div></div>
+          </div>
+        </div>
+
+        <!-- Info Column -->
+        <div class="info-col">
+          <div class="char-tag">// PLAYER PROFILE LOADED</div>
+          <h1 class="char-name glitch-text" data-text="SARATHI B">SARATHI B</h1>
+          <div class="char-role">Flutter Developer & Hardware Enthusiast // Class: Full-Stack Artisan</div>
+
+          <div class="stat-row">
+            <span class="stat-badge cyan">◈ Mobile Dev</span>
+            <span class="stat-badge purple">◈ AI/ML Practitioner</span>
+            <span class="stat-badge green">◈ Full Stack</span>
+            <span class="stat-badge amber">◈ Hardware Enthusiast</span>
+          </div>
+
+          <!-- Active Quest -->
+          <div class="quest-panel">
+            <div class="quest-panel-label">ACTIVE MISSION</div>
+            <div class="quest-name">Flutter Developer Intern</div>
+            <div class="quest-meta">
+              Faction: <span>Atya Consultancy Services</span> &nbsp;|&nbsp;
+              Duration: <span>12/05/2026 → 12/11/2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comms Column -->
+        <div class="comms-col">
+          <div class="comms-label">◈ COMMS / NETWORK NODES</div>
+          <a class="comms-link" href="mailto:sarathi.b2024cce@sece.ac.in" target="_blank">
+            <span class="comms-icon">✉</span> EMAIL NODE
+          </a>
+          <a class="comms-link" href="https://github.com/sarathi-sai7" target="_blank">
+            <span class="comms-icon">⬡</span> GITHUB HUB
+          </a>
+          <a class="comms-link" href="https://www.linkedin.com/in/sarathi-b" target="_blank">
+            <span class="comms-icon">◈</span> LINKEDIN NET
+          </a>
+          <a class="comms-link" href="tel:+919342528370">
+            <span class="comms-icon">☍</span> COMMS LINK
+          </a>
+          <div style="font-size:0.5rem;color:#3a5a6a;letter-spacing:0.1em;margin-top:0.4rem;">
+            Sri Eshwar College of Engineering<br/>
+            <span style="color:var(--cyan);">CGPA: 7.932</span> // 2024–2028
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║       SKILLS / STAT MATRIX  ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="skills">
+    <div class="section-label">
+      <span>◈</span> SKILL ARCHETYPE // STAT MATRIX
+    </div>
+
+    <div class="skills-grid">
+
+      <!-- Mobile Mastery -->
+      <div class="skill-cat hover-glow">
+        <div class="skill-cat-title" style="color:var(--cyan);">
+          <span class="icon">📱</span> MOBILE MASTERY
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Flutter SDK</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-cyan" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Dart</span><span class="skill-pct">78%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-cyan" style="width:78%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Firebase Integration</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-cyan" style="width:80%"></div></div>
+        </div>
+      </div>
+
+      <!-- Core Logic -->
+      <div class="skill-cat hover-glow">
+        <div class="skill-cat-title" style="color:var(--purple);">
+          <span class="icon">⚙</span> CORE LOGIC / SCRIPTING
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Python</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-purple" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>C / C++</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-purple" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Java</span><span class="skill-pct">72%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-purple" style="width:72%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>C# (Basic)</span><span class="skill-pct">55%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-purple" style="width:55%"></div></div>
+        </div>
+      </div>
+
+      <!-- Web / Backend -->
+      <div class="skill-cat hover-glow">
+        <div class="skill-cat-title" style="color:var(--green);">
+          <span class="icon">🌐</span> WEB / BACKEND MATRIX
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>HTML/CSS/JS</span><span class="skill-pct">82%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-green" style="width:82%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Django / Flask</span><span class="skill-pct">75%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-green" style="width:75%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>React</span><span class="skill-pct">60%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-green" style="width:60%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Node.js / Express</span><span class="skill-pct">58%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-green" style="width:58%"></div></div>
+        </div>
+      </div>
+
+      <!-- Database Cores -->
+      <div class="skill-cat hover-glow">
+        <div class="skill-cat-title" style="color:var(--amber);">
+          <span class="icon">🗄</span> DATABASE CORES
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>SQL (MySQL)</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-amber" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>MongoDB</span><span class="skill-pct">72%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-amber" style="width:72%"></div></div>
+        </div>
+      </div>
+
+      <!-- Hardware / Tech Gear -->
+      <div class="skill-cat hover-glow">
+        <div class="skill-cat-title" style="color:var(--red);">
+          <span class="icon">🔧</span> HARDWARE / TECH GEAR
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Unity / Blender</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-red" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Android Studio</span><span class="skill-pct">75%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-red" style="width:75%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Hardware Integration</span><span class="skill-pct">60%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-red" style="width:60%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>VS Code / Git</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-red" style="width:88%"></div></div>
+        </div>
+      </div>
+
+      <!-- Tools / IDEs -->
+      <div class="skill-cat hover-glow">
+        <div class="skill-cat-title" style="color:var(--cyan);">
+          <span class="icon">🛠</span> TOOLS & UTILITIES
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>PostMan / REST API</span><span class="skill-pct">78%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-cyan" style="width:78%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Canva / Excel</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-cyan" style="width:70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>OOP / DBMS Concepts</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill fill-cyan" style="width:85%"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║         QUEST LOG           ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="quests" style="margin-top:1.5rem;">
+    <div class="section-label">
+      <span>◈</span> QUEST LOG // COMPLETED MISSIONS
+    </div>
+
+    <div class="quests-grid">
+
+      <!-- Quest 1: Trip Companion -->
+      <div class="quest-card major">
+        <div class="quest-status">✓ COMPLETED</div>
+        <div class="quest-type-badge">★ MAJOR MOBILE QUEST</div>
+        <div class="quest-card-name">TRIP COMPANION<br/>Smart Travel Planning App</div>
+        <div class="quest-card-desc">
+          Full-featured mobile app with Firebase Auth, Cloud Firestore real-time storage,
+          Google Maps integration, and Voyage AI for intelligent itinerary suggestions.
+          Material Design UI built in Flutter/Dart.
+        </div>
+        <div class="loot-label">◈ TECH LOOT ACQUIRED</div>
+        <div class="loot-tags">
+          <span class="loot-tag">Flutter</span>
+          <span class="loot-tag">Dart</span>
+          <span class="loot-tag">Firebase</span>
+          <span class="loot-tag">Voyage AI</span>
+          <span class="loot-tag">Google Maps API</span>
+          <span class="loot-tag">REST API</span>
+        </div>
+      </div>
+
+      <!-- Quest 2: Deepfake Detection -->
+      <div class="quest-card ai">
+        <div class="quest-status">✓ COMPLETED</div>
+        <div class="quest-type-badge">⬡ AI/ML INTELLIGENCE OP</div>
+        <div class="quest-card-name">DEEPFAKE DETECTION<br/>Xception Model AI</div>
+        <div class="quest-card-desc">
+          Deep learning classifier using TensorFlow/Keras with Xception transfer learning.
+          OpenCV preprocessing, high-accuracy image classification, and Flask-based
+          real-time web interface for deepfake detection.
+        </div>
+        <div class="loot-label">◈ TECH LOOT ACQUIRED</div>
+        <div class="loot-tags">
+          <span class="loot-tag">Python</span>
+          <span class="loot-tag">TensorFlow</span>
+          <span class="loot-tag">Keras</span>
+          <span class="loot-tag">OpenCV</span>
+          <span class="loot-tag">Flask</span>
+          <span class="loot-tag">CNN</span>
+        </div>
+      </div>
+
+      <!-- Quest 3: Campus Lost & Found -->
+      <div class="quest-card web">
+        <div class="quest-status">✓ COMPLETED</div>
+        <div class="quest-type-badge">⬢ FULL-STACK WEB OP</div>
+        <div class="quest-card-name">CAMPUS LOST & FOUND<br/>Smart Item Recovery System</div>
+        <div class="quest-card-desc">
+          Full-stack web platform for students to report and recover lost items.
+          User authentication, image uploads, search & filter features, MongoDB
+          data management, and responsive UI with secure backend.
+        </div>
+        <div class="loot-label">◈ TECH LOOT ACQUIRED</div>
+        <div class="loot-tags">
+          <span class="loot-tag">Django</span>
+          <span class="loot-tag">Python</span>
+          <span class="loot-tag">MongoDB</span>
+          <span class="loot-tag">HTML/CSS/JS</span>
+          <span class="loot-tag">Authentication</span>
+        </div>
+      </div>
+
+      <!-- Quest 4: SpaceDodge -->
+      <div class="quest-card arcade">
+        <div class="quest-status">✓ COMPLETED</div>
+        <div class="quest-type-badge">◉ ARCADE SIDE QUEST</div>
+        <div class="quest-card-name">SPACEDODGE<br/>Python Arcade Game</div>
+        <div class="quest-card-desc">
+          2D arcade-style game where the player controls a spaceship dodging
+          incoming obstacles with increasing difficulty and score tracking.
+          Classic game loop with event handling and collision detection.
+        </div>
+        <div class="loot-label">◈ TECH LOOT ACQUIRED</div>
+        <div class="loot-tags">
+          <span class="loot-tag">Python</span>
+          <span class="loot-tag">Pygame</span>
+          <span class="loot-tag">Game Logic</span>
+          <span class="loot-tag">Event Handling</span>
+        </div>
+      </div>
+
+      <!-- Quest 5: Hardware Projects -->
+      <div class="quest-card hw">
+        <div class="quest-status" style="color:var(--amber);border-color:rgba(255,183,0,0.4);">⚡ IN PROGRESS</div>
+        <div class="quest-type-badge">⚡ HARDWARE SYSTEMS OP</div>
+        <div class="quest-card-name">HARDWARE PROJECTS<br/>Embedded Systems Integration</div>
+        <div class="quest-card-desc">
+          Custom hardware/embedded systems prototyping. Exploring microcontroller
+          integration, sensor modules, IoT connectivity, and physical computing
+          intersecting with software-driven interfaces.
+        </div>
+        <div class="loot-label">◈ TECH LOOT ACQUIRED</div>
+        <div class="loot-tags">
+          <span class="loot-tag">Embedded C</span>
+          <span class="loot-tag">Microcontrollers</span>
+          <span class="loot-tag">IoT</span>
+          <span class="loot-tag">Unity</span>
+          <span class="loot-tag">Hardware Design</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║   INVENTORY / ACHIEVEMENTS  ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="achievements" style="margin-top:1.5rem;">
+    <div class="section-label">
+      <span>◈</span> INVENTORY // UNLOCKED ACHIEVEMENTS
+    </div>
+
+    <div class="ach-header-row">
+
+      <!-- Certificates Grid -->
+      <div>
+        <div class="ach-grid" id="achGrid">
+
+          <!-- AWS -->
+          <div class="ach-card">
+            <div class="ach-year">2026</div>
+            <div class="ach-icon">☁</div>
+            <div class="ach-rarity">◈ RARE DROP</div>
+            <div class="ach-name">AWS Cloud Technical Essentials</div>
+            <div class="ach-org">Coursera (Ongoing)</div>
+            <div class="unlock-stamp">UNLOCKED</div>
+          </div>
+
+          <!-- Java -->
+          <div class="ach-card">
+            <div class="ach-year">2025</div>
+            <div class="ach-icon">☕</div>
+            <div class="ach-rarity">◈ UNCOMMON DROP</div>
+            <div class="ach-name">Java Basics: Hands-On Programming</div>
+            <div class="ach-org">Skillrack</div>
+            <div class="unlock-stamp">UNLOCKED</div>
+          </div>
+
+          <!-- DSA -->
+          <div class="ach-card">
+            <div class="ach-year">2024</div>
+            <div class="ach-icon">🧩</div>
+            <div class="ach-rarity">◈ EPIC DROP</div>
+            <div class="ach-name">Mastering Data Structures & Algorithms (C/C++)</div>
+            <div class="ach-org">Skillrack</div>
+            <div class="unlock-stamp">UNLOCKED</div>
+          </div>
+
+          <!-- Python -->
+          <div class="ach-card">
+            <div class="ach-year">2025</div>
+            <div class="ach-icon">🐍</div>
+            <div class="ach-rarity">◈ UNCOMMON DROP</div>
+            <div class="ach-name">Python Fundamentals</div>
+            <div class="ach-org">Infosys</div>
+            <div class="unlock-stamp">UNLOCKED</div>
+          </div>
+
+          <!-- SQL -->
+          <div class="ach-card">
+            <div class="ach-year">2025</div>
+            <div class="ach-icon">🗃</div>
+            <div class="ach-rarity">◈ UNCOMMON DROP</div>
+            <div class="ach-name">SQL Intermediate Certificate</div>
+            <div class="ach-org">HackerRank</div>
+            <div class="unlock-stamp">UNLOCKED</div>
+          </div>
+
+          <!-- Data Structures C -->
+          <div class="ach-card">
+            <div class="ach-year">2025</div>
+            <div class="ach-icon">⚙</div>
+            <div class="ach-rarity">◈ COMMON DROP</div>
+            <div class="ach-name">Data Structure – C Course Hands-On</div>
+            <div class="ach-org">Skillrack</div>
+            <div class="unlock-stamp">UNLOCKED</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Coding Score Panel -->
+      <div class="score-panel">
+        <div class="score-title">◈ GLOBAL RANKINGS</div>
+        <div class="score-item">
+          <div class="platform">LEETCODE // BOSS KILLS</div>
+          <div class="value">85+</div>
+          <div class="desc">Problems Solved</div>
+          <div style="font-size:0.5rem;color:var(--purple);margin-top:2px;">Global Rank: #403,166</div>
+        </div>
+        <div style="height:1px;background:var(--border);margin:0.7rem 0;"></div>
+        <div class="score-item">
+          <div class="platform">SKILLRACK // ARENA</div>
+          <div class="value">750+</div>
+          <div class="desc">Challenges Cleared</div>
+          <div style="font-size:0.5rem;color:var(--amber);margin-top:2px;">🥉 198 Bronzes | Rank: #36,596</div>
+        </div>
+        <div style="height:1px;background:var(--border);margin:0.7rem 0;"></div>
+        <div class="score-item">
+          <div class="platform">HACKERRANK // CERTIFIED</div>
+          <div class="value">SQL</div>
+          <div class="desc">Intermediate Certified</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════╗ -->
+    <!-- ║      FORGE FORM             ║ -->
+    <!-- ╚══════════════════════════════╝ -->
+    <div class="forge-section">
+      <div class="forge-title">
+        <span>⚡</span> FORGE NEW ACHIEVEMENT
+      </div>
+      <div class="forge-subtitle">// UPLOAD CERTIFICATE LOOT TO INVENTORY DATABASE</div>
+
+      <div class="forge-form-grid">
+
+        <div class="forge-field">
+          <label>◈ CERTIFICATE TITLE</label>
+          <input type="text" id="certTitle" placeholder="e.g. Machine Learning Specialization" />
+        </div>
+
+        <div class="forge-field">
+          <label>◈ ISSUING ORGANIZATION</label>
+          <input type="text" id="certOrg" placeholder="e.g. Coursera / Google / AWS" />
+        </div>
+
+        <div class="forge-field" style="min-width:90px;max-width:110px;">
+          <label>◈ YEAR</label>
+          <input type="number" id="certYear" placeholder="2025" min="2020" max="2030" value="2025"/>
+        </div>
+
+      </div>
+
+      <div style="margin-top:0.8rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+        <button class="forge-btn" onclick="forgeAchievement()">
+          ⚡ FORGE // ADD TO INVENTORY
+        </button>
+        <div style="font-size:0.5rem;color:#3a5a6a;letter-spacing:0.1em;">
+          >> INJECT DIRECTLY INTO ACHIEVEMENT MATRIX IN REAL-TIME
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <div class="footer-hud" style="margin-top:1.5rem;">
+    <div>SYS:SARATHI_B // CHARACTER PORTFOLIO v2026</div>
+    <div>UPTIME: ACTIVE // MISSION: IN PROGRESS</div>
+    <div>◈ SECE // CCE 2024-2028</div>
+  </div>
+
+</div><!-- .wrapper -->
+
+
+<script>
+  /* ── PARTICLES ── */
+  const particleContainer = document.getElementById('particles');
+  const colors = ['#00f5ff','#bf5fff','#39ff14','#ffb700'];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      background: ${color};
+      box-shadow: 0 0 4px ${color};
+      animation-duration: ${8 + Math.random() * 14}s;
+      animation-delay: ${-Math.random() * 20}s;
+      --drift: ${(Math.random()-0.5)*80}px;
+      opacity: ${0.2 + Math.random() * 0.6};
+      width: ${1 + Math.random() * 2}px;
+      height: ${1 + Math.random() * 2}px;
+    `;
+    particleContainer.appendChild(p);
+  }
+
+  /* ── SKILL BARS ANIMATE ON SCROLL ── */
+  const skillFills = document.querySelectorAll('.skill-fill');
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const width = el.style.width;
+        el.style.width = '0%';
+        requestAnimationFrame(() => {
+          setTimeout(() => { el.style.width = width; }, 50);
+        });
+        skillObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+  skillFills.forEach(f => skillObserver.observe(f));
+
+  /* ── TOAST ── */
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  /* ── RARITY TIER ── */
+  function getRarity(year) {
+    const y = parseInt(year);
+    if (y >= 2026) return '◈ LEGENDARY DROP';
+    if (y >= 2025) return '◈ RARE DROP';
+    if (y >= 2024) return '◈ UNCOMMON DROP';
+    return '◈ COMMON DROP';
+  }
+
+  /* ── ICON MAP ── */
+  function getIcon(title, org) {
+    const t = (title + org).toLowerCase();
+    if (t.includes('aws') || t.includes('cloud')) return '☁';
+    if (t.includes('java')) return '☕';
+    if (t.includes('python')) return '🐍';
+    if (t.includes('sql') || t.includes('database') || t.includes('db')) return '🗃';
+    if (t.includes('machine learning') || t.includes('ai') || t.includes('deep')) return '🤖';
+    if (t.includes('flutter') || t.includes('mobile') || t.includes('android')) return '📱';
+    if (t.includes('web') || t.includes('html') || t.includes('react')) return '🌐';
+    if (t.includes('data structure') || t.includes('algorithm') || t.includes('dsa')) return '🧩';
+    if (t.includes('git') || t.includes('devops')) return '⬡';
+    if (t.includes('c++') || t.includes('cpp')) return '⚙';
+    if (t.includes('hardware') || t.includes('iot')) return '🔧';
+    return '🏆';
+  }
+
+  /* ── FORGE ACHIEVEMENT ── */
+  function forgeAchievement() {
+    const title = document.getElementById('certTitle').value.trim();
+    const org   = document.getElementById('certOrg').value.trim();
+    const year  = document.getElementById('certYear').value.trim();
+
+    if (!title || !org || !year) {
+      showToast('⚠ INCOMPLETE DATA // FILL ALL FIELDS');
+      return;
+    }
+    if (year < 2000 || year > 2035) {
+      showToast('⚠ INVALID YEAR // SYSTEM REJECTED');
+      return;
+    }
+
+    const card = document.createElement('div');
+    card.className = 'ach-card new-card';
+
+    card.innerHTML = `
+      <div class="ach-year">${year}</div>
+      <div class="ach-icon">${getIcon(title, org)}</div>
+      <div class="ach-rarity">${getRarity(year)}</div>
+      <div class="ach-name">${escapeHTML(title)}</div>
+      <div class="ach-org">${escapeHTML(org)}</div>
+      <div class="unlock-stamp">UNLOCKED</div>
+    `;
+
+    const grid = document.getElementById('achGrid');
+    grid.insertBefore(card, grid.firstChild);
+
+    showToast(`⚡ [${escapeHTML(title)}] FORGED INTO INVENTORY`);
+
+    // Reset form
+    document.getElementById('certTitle').value = '';
+    document.getElementById('certOrg').value   = '';
+    document.getElementById('certYear').value  = '2025';
+
+    // Scroll to the new card
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* ── SANITIZE ── */
+  function escapeHTML(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  /* ── ALLOW ENTER KEY ON FORM ── */
+  document.getElementById('certYear').addEventListener('keydown', e => {
+    if (e.key === 'Enter') forgeAchievement();
+  });
+  document.getElementById('certTitle').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('certOrg').focus();
+  });
+  document.getElementById('certOrg').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('certYear').focus();
+  });
+
+  /* ── HOVER SOUND EFFECT (visual pulse) ── */
+  document.querySelectorAll('.quest-card, .ach-card, .skill-cat').forEach(el => {
+    el.addEventListener('mouseenter', function() {
+      this.style.setProperty('--pulse', '1');
+    });
+  });
+
+  /* ── CURSOR TRAIL ── */
+  const trail = [];
+  for (let i = 0; i < 6; i++) {
+    const dot = document.createElement('div');
+    dot.style.cssText = `
+      position:fixed;pointer-events:none;z-index:9997;
+      width:${(7-i)*1.5}px;height:${(7-i)*1.5}px;
+      border-radius:50%;
+      background:rgba(0,245,255,${0.5 - i*0.07});
+      box-shadow:0 0 ${(7-i)*2}px #00f5ff;
+      transition: transform ${50+i*40}ms linear, opacity 0.3s;
+      transform:translate(-50%,-50%);
+      opacity:0;
+    `;
+    document.body.appendChild(dot);
+    trail.push(dot);
+  }
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    trail[0].style.opacity = '1';
+    trail[0].style.transform = `translate(${mx - trail[0].offsetWidth/2}px, ${my - trail[0].offsetHeight/2}px)`;
+  });
+  function animTrail() {
+    for (let i = trail.length - 1; i > 0; i--) {
+      const prev = trail[i-1];
+      const cur  = trail[i];
+      const prevT = prev.style.transform;
+      cur.style.transform = prevT;
+      cur.style.opacity = prev.style.opacity ? String(parseFloat(prev.style.opacity) * 0.8) : '0';
+    }
+    requestAnimationFrame(animTrail);
+  }
+  animTrail();
+</script>
+</body>
+</html>
